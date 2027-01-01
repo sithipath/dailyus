@@ -1,0 +1,18 @@
+# Local config and secrets: never commit these
+.env
+.env.*
+*.local
+*.local.*
+config.local.js
+secrets.*
+.clasp.json
+.clasprc.json
+
+# Editor and OS noise
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#fbf5ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1815" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>DailyUs</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>DailyUs</h1>
+      <p id="todayLabel" class="muted"></p>
+    </div>
+    <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings">⚙️</button>
+  </header>
+
+  <main>
+    <!-- Composer -->
+    <section id="composeView">
+      <div class="card">
+        <h2>Photos <span id="photoCount" class="muted">0/3</span></h2>
+        <div id="photoPreviews" class="photo-grid"></div>
+        <div class="row">
+          <button id="cameraBtn" class="btn" type="button">📷 Camera</button>
+          <button id="galleryBtn" class="btn" type="button">🖼️ Gallery</button>
+        </div>
+        <input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
+        <input id="galleryInput" type="file" accept="image/*" multiple hidden>
+      </div>
+
+      <div class="card">
+        <h2>Voice note <span id="timer" class="timer" aria-live="off">0:00</span></h2>
+        <audio id="voicePreview" controls hidden></audio>
+        <div class="row">
+          <button id="recordBtn" class="btn" type="button">🎙️ Start</button>
+          <button id="stopBtn" class="btn danger" type="button" hidden>⏹ Stop</button>
+          <button id="rerecordBtn" class="btn" type="button" hidden>↺ Re-record</button>
+          <button id="discardBtn" class="btn" type="button" hidden>🗑 Remove</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><label for="note">A few words</label></h2>
+        <textarea id="note" rows="5" maxlength="5000" placeholder="What made you think of us today?"></textarea>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <progress id="progress" max="100"></progress>
+        <p id="progressText" class="muted" role="status"></p>
+      </div>
+      <button id="submitBtn" class="btn primary big" type="button">Send today's moment 💌</button>
+    </section>
+
+    <!-- Feed -->
+    <section id="feedView" hidden>
+      <button id="refreshBtn" class="btn small" type="button">↻ Refresh</button>
+      <div id="feed"></div>
+      <p id="feedStatus" class="muted center" role="status"></p>
+      <button id="moreBtn" class="btn" type="button" hidden>Load older days</button>
+    </section>
+  </main>
+
+  <nav class="tabbar">
+    <button id="tabCompose" type="button" aria-current="page">✏️ Today</button>
+    <button id="tabFeed" type="button">📖 Our days</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <dialog id="setupDialog">
+    <form id="setupForm">
+      <h2>Welcome to DailyUs 🧡</h2>
+      <p class="muted">Saved only on this phone.</p>
+
+      <label for="urlInput">Apps Script Web App URL</label>
+      <input id="urlInput" type="url" required autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec">
+
+      <label for="secretInput">Shared passcode</label>
+      <input id="secretInput" type="password" required autocomplete="off">
+
+      <fieldset>
+        <legend>I am</legend>
+        <div class="segmented">
+          <label><input type="radio" name="sender" value="Steven" required><span>Steven</span></label>
+          <label><input type="radio" name="sender" value="Girlfriend"><span>Girlfriend</span></label>
+        </div>
+      </fieldset>
+
+      <p id="setupError" class="error" role="alert"></p>
+      <button id="saveSetupBtn" class="btn primary big" type="submit">Save and connect</button>
+      <div class="row">
+        <button id="cancelSetupBtn" class="btn small" type="button">Cancel</button>
+        <button id="forgetBtn" class="btn small danger" type="button">Forget this phone</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="lightbox" aria-label="Photo">
+    <img id="lightboxImg" alt="Photo, full size">
+    <button id="lightboxClose" class="icon-btn" type="button" aria-label="Close">✕</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
