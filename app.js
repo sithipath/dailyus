@@ -28,6 +28,7 @@ const state = {
 function loadConfig() {
   try {
     const cfg = JSON.parse(localStorage.getItem(CONFIG_KEY));
+    if (cfg && cfg.sender === 'Girlfriend') cfg.sender = 'Beau'; // saved before the rename
     return cfg && cfg.url && cfg.secret && cfg.sender ? cfg : null;
   } catch {
     return null;

@@ -56,7 +56,7 @@ Put any local notes, config or passcode files under names covered by [`.gitignor
 ## 4. Install on both phones (Galaxy S22 / S25)
 
 1. Open the GitHub Pages address in **Chrome** or **Samsung Internet**.
-2. In the setup screen, paste the `/exec` URL, enter the passcode and choose **Steven** or **Girlfriend**. Send the URL and passcode to each other privately.
+2. In the setup screen, paste the `/exec` URL, enter the passcode and choose **Steven** or **Beau**. Send the URL and passcode to each other privately.
 3. Install:
    - **Chrome:** ⋮ menu → **Add to Home screen** → **Install**.
    - **Samsung Internet:** ☰ menu → **Add page to → Home screen**.
@@ -75,11 +75,11 @@ Put any local notes, config or passcode files under names covered by [`.gitignor
 ## Security notes
 
 - Anyone with both the URL and the passcode can read and add entries. If either leaks, change `SHARED_SECRET` (takes effect at once), then update both phones.
-- "Steven" / "Girlfriend" is a label, not a login.
+- "Steven" / "Beau" is a label, not a login.
 - Reading requests carry the passcode in the URL over HTTPS.
 - All `YOUR_USERNAME.github.io` projects share one browser origin, so other sites you publish there could read this app's stored passcode. Only publish code you trust on that account.
 
-## Renaming "Girlfriend"
+## Renaming a sender
 
 Change both the `value` and the visible text of that option in `index.html`.
 
